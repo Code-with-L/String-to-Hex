@@ -5,7 +5,7 @@ import { icon, SYMBOLS, SYMBOL_GROUPS } from './icons.js';
 import { GLOSSARY, GLOSSARY_GROUPS, ARTICLES, TABLES, COMPONENTS } from '../data/reference.js';
 import { TOOLS, TOOL_BY_ID, toolsInGroup } from '../data/tools.js';
 import { FAMILIES, FAMILY_IDS } from '../data/units.js';
-import { TOPIC_SETS, articleTopic, articleSiblings } from '../data/topics.js';
+import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings } from '../data/topics.js';
 import { bytesToHex, textToBytes, FORMATS, ENCODINGS } from '../data/formats.js';
 
 /* ── block renderer — one function turns data into nodes ───────────────── */
@@ -691,33 +691,13 @@ export function viewCalc(route) {
   return node;
 }
 
-const CONVERSION_CATEGORIES = [
-  { id: 'length', title: 'Length conversion' }, { id: 'mass', title: 'Weight conversion' }, { id: 'temperature', title: 'Temperature conversion' },
-  { id: 'area', title: 'Area conversion' }, { id: 'volume', title: 'Volume conversion' }, { id: 'speed', title: 'Speed conversion' },
-  { id: 'time', title: 'Time conversion' }, { id: 'pressure', title: 'Pressure conversion' }, { id: 'energy', title: 'Energy conversion' },
-  { id: 'power', title: 'Power conversion' }, { id: 'frequency', title: 'Frequency conversion' }, { id: 'force', title: 'Force conversion' },
-  { id: 'angle', title: 'Angle conversion' }, { id: 'data', title: 'Data storage conversion' }, { id: 'voltage', title: 'Voltage conversion' },
-  { id: 'current', title: 'Current conversion' }, { id: 'resistance', title: 'Resistance conversion' }, { id: 'charge', title: 'Electric charge conversion' },
-  { id: 'capacitance', title: 'Capacitance conversion' }, { id: 'inductance', title: 'Inductance conversion' }, { id: 'concentration', title: 'Concentration conversion' },
-  { id: 'light', title: 'Light conversion' }, { id: 'illuminance', title: 'Illuminance conversion' }, { id: 'torque', title: 'Torque conversion' },
-];
-
 export function viewConversion() {
+  const groups = CONVERSION_PAGE_TOPICS;
   const node = frag(
     crumbs({ label: 'Conversion' }),
     el('section', { class: 'page-head' }, el('h1', {}, 'Unit Conversion'), el('p', {}, 'Online unit converters organized by topic.')),
-    el('section', { class: 'section' },
-      el('div', { class: 'section-head' }, el('h2', {}, 'Conversion categories')),
-      linkList(CONVERSION_CATEGORIES.map((c) => ({ href: `#/units/${c.id}`, title: c.title })))
-    ),
-    el('section', { class: 'section' },
-      el('div', { class: 'section-head' }, el('h2', {}, 'Number & text conversion')),
-      linkList([
-        { href: '#/convert', title: 'Text, hex, binary, decimal, octal, Base64 converter' },
-        { href: '#/ascii', title: 'ASCII table' },
-        { href: '#/base', title: 'Number base converter' },
-      ])
-    )
+    topicContents(groups, '#/conversion'),
+    ...groups.map(topicSection),
   );
   node.pageTitle = 'Conversion - HexKit';
   node.pageDescription = 'Length, weight, temperature, area, volume, speed, power, energy and more unit converters.';

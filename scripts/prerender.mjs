@@ -35,7 +35,7 @@ import { TOOLS, TOOL_BY_ID, GROUPS } from '../js/data/tools.js';
 import { FAMILIES, FAMILY_IDS } from '../js/data/units.js';
 import { FORMATS, ENCODINGS } from '../js/data/formats.js';
 import { ARTICLES, GLOSSARY, GLOSSARY_GROUPS, TABLES, COMPONENTS } from '../js/data/reference.js';
-import { TOPIC_SETS, articleTopic, articleSiblings } from '../js/data/topics.js';
+import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings } from '../js/data/topics.js';
 import { SYMBOLS, SYMBOL_GROUPS } from '../js/data/symbols.js';
 import { symbolMarkup } from '../js/ui/icons.js';
 import { ASCII_128 } from '../js/data/ascii.js';
@@ -362,8 +362,9 @@ PAGES.push({
   jsonLd: graph([crumbsLd('/conversion/index.html', [{ name: 'Home', href: '/index.html' }, { name: 'Conversion', href: '/conversion/index.html' }])]),
   body: (up) => `    ${nav(up, [{ label: 'Conversion' }])}
     <header class="page-head"><h1>Unit Conversion</h1><p>Online unit converters organized by topic. Each converter runs in your browser and works offline.</p></header>
-    <section class="section"><div class="section-head"><h2>Conversion categories</h2></div><ul class="link-list topic-list">${CONVERSION_CATEGORIES.map(cat => `<li><a href="${up}#/units/${esc(cat.id)}">${esc(cat.title)}</a></li>`).join('')}</ul></section>
-    <section class="section"><div class="section-head"><h2>Number &amp; text conversion</h2></div><ul class="link-list topic-list"><li><a href="${up}#/convert">Text, hex, binary, decimal, octal, Base64 converter</a></li><li><a href="${up}#/ascii">ASCII table</a></li><li><a href="${up}#/base">Number base converter</a></li></ul></section>`,
+${topicContentsHtml(CONVERSION_PAGE_TOPICS, `${up}#/conversion`)}
+${topicSectionsHtml(CONVERSION_PAGE_TOPICS, up)}
+  `,
 });
 
 /* one page per tool */
@@ -887,17 +888,6 @@ for (const cat of CALC_CATEGORIES) {
     <section class="section"><div class="grid grid-2">${items.map((t) => `<a class="tool-card" href="${up}tool/${esc(t.id)}/"><h3>${esc(t.title)}</h3><p>${esc(t.blurb || '')}</p></a>`).join('')}</div></section>`,
   });
 }
-
-const CONVERSION_CATEGORIES = [
-  { id: 'length', title: 'Length conversion' }, { id: 'mass', title: 'Weight conversion' }, { id: 'temperature', title: 'Temperature conversion' },
-  { id: 'area', title: 'Area conversion' }, { id: 'volume', title: 'Volume conversion' }, { id: 'speed', title: 'Speed conversion' },
-  { id: 'time', title: 'Time conversion' }, { id: 'pressure', title: 'Pressure conversion' }, { id: 'energy', title: 'Energy conversion' },
-  { id: 'power', title: 'Power conversion' }, { id: 'frequency', title: 'Frequency conversion' }, { id: 'force', title: 'Force conversion' },
-  { id: 'angle', title: 'Angle conversion' }, { id: 'data', title: 'Data storage conversion' }, { id: 'voltage', title: 'Voltage conversion' },
-  { id: 'current', title: 'Current conversion' }, { id: 'resistance', title: 'Resistance conversion' }, { id: 'charge', title: 'Electric charge conversion' },
-  { id: 'capacitance', title: 'Capacitance conversion' }, { id: 'inductance', title: 'Inductance conversion' }, { id: 'concentration', title: 'Concentration conversion' },
-  { id: 'light', title: 'Light conversion' }, { id: 'illuminance', title: 'Illuminance conversion' }, { id: 'torque', title: 'Torque conversion' },
-];
 
 const WEB_TOOLS = [
   { slug: 'alarm-clock', title: 'Alarm Clock' }, { slug: 'bar-graph', title: 'Bar graph maker' }, { slug: 'battery', title: 'Battery charge manager' },

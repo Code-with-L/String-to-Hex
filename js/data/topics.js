@@ -334,6 +334,39 @@ export const CONVERSION_TOPICS = (() => {
     ));
 })();
 
+/* ── conversion hub ────────────────────────────────────────────────────── */
+
+/** Unit families that have their own converter page, in menu order. */
+export const CONVERSION_CATEGORIES = [
+  { id: 'length', title: 'Length conversion' }, { id: 'mass', title: 'Weight conversion' }, { id: 'temperature', title: 'Temperature conversion' },
+  { id: 'area', title: 'Area conversion' }, { id: 'volume', title: 'Volume conversion' }, { id: 'speed', title: 'Speed conversion' },
+  { id: 'time', title: 'Time conversion' }, { id: 'pressure', title: 'Pressure conversion' }, { id: 'energy', title: 'Energy conversion' },
+  { id: 'power', title: 'Power conversion' }, { id: 'frequency', title: 'Frequency conversion' }, { id: 'force', title: 'Force conversion' },
+  { id: 'angle', title: 'Angle conversion' }, { id: 'data', title: 'Data storage conversion' }, { id: 'voltage', title: 'Voltage conversion' },
+  { id: 'current', title: 'Current conversion' }, { id: 'resistance', title: 'Resistance conversion' }, { id: 'charge', title: 'Electric charge conversion' },
+  { id: 'capacitance', title: 'Capacitance conversion' }, { id: 'inductance', title: 'Inductance conversion' }, { id: 'concentration', title: 'Concentration conversion' },
+  { id: 'light', title: 'Light conversion' }, { id: 'illuminance', title: 'Illuminance conversion' }, { id: 'torque', title: 'Torque conversion' },
+];
+
+/**
+ * Subtopics for the /conversion/ hub: the unit converters, number & text
+ * conversion, then one subtopic per conversion family with its worked notes.
+ */
+export const CONVERSION_PAGE_TOPICS = [
+  topic('cv-units', 'Unit converters', CONVERSION_CATEGORIES.map((c) => page(c.title, `#/units/${c.id}`)),
+    'One converter per family, with every pair reachable.'),
+
+  topic('cv-text', 'Number & text conversion', [
+    page('Text, hex, binary, decimal, octal, Base64 converter', '#/convert'),
+    page('ASCII table', '#/ascii'),
+    page('Number base converter', '#/base'),
+    page('Text & encoding topic', '#/text'),
+    ...pick(['read', 'number-bases'], ['read', 'ascii-encoding']),
+  ], 'Radix, encoding and byte-level conversion.'),
+
+  ...CONVERSION_TOPICS,
+];
+
 export const REFERENCE_TOPICS = [
   topic('ref-electricity', 'Electricity & electronics', pick(
     ['read', 'electrical-voltage'],
