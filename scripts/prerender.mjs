@@ -435,7 +435,10 @@ for (const [slug, a] of Object.entries(ARTICLES)) {
   // Articles are filed under the topic they belong to, so the breadcrumb and
   // the JSON-LD trail point at that topic rather than at a flat "Reference".
   const topic = articleTopic(slug);
-  const topicPath = topic.topic === 'electricity' ? '/electricity/' : topic.topic === 'math' ? '/math/' : '/learn/';
+  const topicPath = topic.topic === 'electricity' ? '/electricity/'
+    : topic.topic === 'math' ? '/math/'
+    : topic.topic === 'text' ? '/text/'
+    : '/learn/';
   const siblings = articleSiblings(slug, 3);
   PAGES.push({
     path,
@@ -980,6 +983,23 @@ ${topicSectionsHtml(TOPIC_SETS.math, up)}
     description: 'Math calculators, formulas and reference, grouped into algebra, geometry, calculus, statistics and numbers.',
     priority: '0.8',
     jsonLd: graph([crumbsLd('/math/index.html', [{ name: 'Home', href: '/index.html' }, { name: 'Math', href: '/math/index.html' }])]),
+    body,
+  });
+}
+
+{
+  const body = (up) => `
+    ${nav(up, [{ label: 'Text & Encoding' }])}
+    <header class="page-head"><h1>Text & Encoding</h1><p>Character sets, number bases, byte encodings and checksums, arranged by subtopic.</p></header>
+${topicContentsHtml(TOPIC_SETS.text, `${up}#/text`)}
+${topicSectionsHtml(TOPIC_SETS.text, up)}
+  `;
+  PAGES.push({
+    path: '/text/index.html', hash: '/text',
+    title: 'Text & Encoding - HexKit',
+    description: 'Text and encoding reference, grouped into character sets, number bases, encodings and checksums.',
+    priority: '0.8',
+    jsonLd: graph([crumbsLd('/text/index.html', [{ name: 'Home', href: '/index.html' }, { name: 'Text & Encoding', href: '/text/index.html' }])]),
     body,
   });
 }

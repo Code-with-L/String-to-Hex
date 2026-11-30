@@ -66,6 +66,29 @@ export const MATH_NOTES_ORDER = [
   'rounding-significant-figures',
 ];
 
+/** The text & encoding calculation notes, in the order they are taught. */
+export const ENCODING_NOTES_ORDER = [
+  'text-to-hex',
+  'text-to-binary',
+  'text-to-base64',
+  'utf8-encoding',
+  'unicode-code-points',
+  'ascii-values',
+  'reading-hex',
+  'binary-arithmetic',
+  'base-conversion',
+  'twos-complement',
+  'byte-length',
+  'url-encoding',
+  'html-entities',
+  'hash-functions',
+  'checksum',
+  'ip-address-conversion',
+];
+
+/** A link to one of the standalone reference pages (not an article or tool). */
+const page = (title, href) => ({ title, href });
+
 /** Resolve one cross-reference into a link item, or null if it does not exist. */
 const lookup = {
   read: (slug) => (ARTICLES[slug] ? { title: ARTICLES[slug].title, href: `#/read/${slug}` } : null),
@@ -231,6 +254,42 @@ export const MATH_TOPICS = [
   ]),
 ];
 
+/* ── text & encoding ─────────────────────────────────────────────────── */
+
+export const TEXT_TOPICS = [
+  topic('txt-calc', 'How to calculate', ENCODING_NOTES_ORDER.map((slug) =>
+    ({ title: ARTICLES[slug]?.title ?? slug, href: `#/read/${slug}` })),
+    'Worked calculations: text to hex/binary/Base64, UTF-8, Unicode, ASCII, bases, encodings and hashes.'),
+
+  topic('txt-chars', 'Characters & character sets', [
+    ...pick(['read', 'ascii-encoding']),
+    page('ASCII table & byte breakdown', '#/ascii'),
+    page('HTML entities', '#/entities'),
+    ...pick(['tool', 'case-convert'], ['tool', 'counters']),
+  ], 'ASCII, Unicode, code points and the bytes a character becomes.'),
+
+  topic('txt-bases', 'Number bases & radix', [
+    ...pick(['read', 'number-bases']),
+    ...pick(['read', 'how-binary-to-decimal'], ['read', 'how-decimal-to-binary'],
+      ['read', 'how-decimal-to-hex'], ['read', 'how-hex-to-decimal'],
+      ['read', 'how-binary-to-hex'], ['read', 'how-hex-to-binary']),
+    page('Number bases calculator', '#/base'),
+    ...pick(['tool', 'radix-calc'], ['tool', 'roman'], ['tool', 'number-words']),
+  ], 'Binary, octal, decimal and hexadecimal, both directions.'),
+
+  topic('txt-formats', 'Encodings & checksums', [
+    page('Text ⇄ hex, binary, Base64 converter', '#/convert?from=text&to=hex'),
+    page('Hex ⇄ text converter', '#/convert?from=hex&to=text'),
+    ...pick(['tool', 'url'], ['tool', 'hash']),
+  ], 'The formats that carry text, and the digests that prove it arrived intact.'),
+
+  topic('txt-ref', 'Reference', [
+    { title: 'Text and encoding tables', href: '#/tables' },
+    { title: 'Encoding glossary terms', href: '#/glossary' },
+    { title: 'All articles & formulas', href: '#/learn' },
+  ]),
+];
+
 /** Conversion notes for one kicker, e.g. "Angle conversion". */
 function notesFor(kicker) {
   return Object.entries(ARTICLES)
@@ -300,6 +359,10 @@ export const REFERENCE_TOPICS = [
     ...MATH_NOTES_ORDER.map((slug) => ['read', slug]),
   ), 'Worked calculations: equations, percentages, geometry, growth and statistics.'),
 
+  topic('ref-text', 'Text & encoding — how to calculate', pick(
+    ...ENCODING_NOTES_ORDER.map((slug) => ['read', slug]),
+  ), 'Worked calculations: hex, binary, Base64, UTF-8, ASCII and hashes.'),
+
   topic('ref-math', 'Math & numbers', pick(
     ['read', 'algebra'],
     ['read', 'exponent-rules'],
@@ -328,6 +391,7 @@ export const REFERENCE_TOPICS = [
 export const TOPIC_SETS = {
   electricity: ELECTRICITY_TOPICS,
   math: MATH_TOPICS,
+  text: TEXT_TOPICS,
   reference: REFERENCE_TOPICS,
 };
 
@@ -336,6 +400,7 @@ export const TOPIC_SETS = {
 const TOPIC_LABELS = {
   electricity: { label: 'Electricity & Electronics', href: '#/electricity' },
   math: { label: 'Mathematics', href: '#/math' },
+  text: { label: 'Text & Encoding', href: '#/text' },
   reference: { label: 'Reference', href: '#/learn' },
 };
 

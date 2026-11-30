@@ -11,6 +11,7 @@
 
 import { NOTES } from './notes.js';
 import { MATH_NOTES } from './math-notes.js';
+import { ENCODING_NOTES } from './encoding-notes.js';
 
 /* ── glossary ──────────────────────────────────────────────────────────── */
 
@@ -284,6 +285,7 @@ export const ARTICLES = {
   // file stays readable; they are ordinary articles everywhere else.
   ...NOTES,
   ...MATH_NOTES,
+  ...ENCODING_NOTES,
   'electrical-voltage': {
     title: 'Electrical Voltage',
     kicker: 'Fundamentals',

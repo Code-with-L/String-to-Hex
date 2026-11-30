@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Two&#39;s Complement Works — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="The signed-integer scheme that lets one adder do addition and subtraction, and how to convert negatives by hand.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/twos-complement/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/twos-complement/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How Two&#39;s Complement Works — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="The signed-integer scheme that lets one adder do addition and subtraction, and how to convert negatives by hand.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/twos-complement/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Two&#39;s Complement Works — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="The signed-integer scheme that lets one adder do addition and subtraction, and how to convert negatives by hand.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/twos-complement/#article",
+      "headline": "How Two's Complement Works",
+      "description": "The signed-integer scheme that lets one adder do addition and subtraction, and how to convert negatives by hand.",
+      "articleSection": "Text & Encoding",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/twos-complement/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/twos-complement/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Text & Encoding",
+          "item": "https://code-with-l.github.io/String-to-Hex/text/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Two's Complement Works",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/twos-complement/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../text/">Text &amp; Encoding</a>
+  <span aria-hidden="true">/</span>
+  <span>How Two&#39;s Complement Works</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Text &amp; Encoding</span>
+      <h1>How Two&#39;s Complement Works</h1>
+      <p>The signed-integer scheme that lets one adder do addition and subtraction, and how to convert negatives by hand.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">Two&#39;s complement represents signed integers by assigning the top bit a negative weight. It is the scheme every modern CPU uses, because addition and subtraction need no special case for the sign.</p>
+    <h2>The weights</h2>
+    <div class="formula"><span class="eq">8-bit: −128, 64, 32, 16, 8, 4, 2, 1</span>
+      <span class="note">0b11111111 = −128+64+32+16+8+4+2+1 = −1, and 0b10000000 = −128. There is one more negative value than positive — that asymmetry is why abs(−128) does not fit in 8 bits.</span></div>
+    <h2>Converting to negative</h2>
+    <div class="formula"><span class="eq">negate = invert all bits, then add 1</span>
+      <span class="note">5 = 00000101 → invert 11111010 → +1 = 11111011 = −5. Apply twice and you get 5 back — that is how unary minus works in hardware.</span></div>
+    <h2>Reading a signed byte</h2>
+    <ul class="symbols">
+      <li><b>top bit clear</b><span>positive: value is the plain unsigned number</span></li>
+      <li><b>top bit set</b><span>value = unsigned − 2ⁿ (n = bit width)</span></li>
+      <li><b>0xFF in 8 bits</b><span>255 − 256 = −1</span></li>
+      <li><b>0x80 in 8 bits</b><span>128 − 256 = −128</span></li>
+      <li><b>0x7F in 8 bits</b><span>+127 (the largest positive)</span></li>
+    </ul>
+    <h2>Why it beats sign-magnitude</h2>
+    <div class="formula"><span class="eq">−5 + 5 = 11111011 + 00000101 = 1 00000000 → discard the carry → 0</span>
+      <span class="note">One addition circuit handles signed sums, and the carry out of the top bit is exactly the flag needed to detect overflow.</span></div>
+    <div class="callout"><div><strong>Note</strong> Widening a signed value must replicate the top bit: −5 in 8 bits (11111011) becomes −5 in 16 bits (11111111 11111011), not 00000000 11111011 — which would be 251.</div></div>
+    </div>
+    
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/text-to-hex/">How to Convert Text to Hexadecimal</a></li><li><a href="../../read/text-to-binary/">How to Convert Text to Binary</a></li><li><a href="../../read/text-to-base64/">How to Encode Text as Base64</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/twos-complement";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Count Bytes and Characters — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Why &quot;string length&quot; means three different things, and how to pick the right one for limits, truncation and storage.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/byte-length/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/byte-length/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Count Bytes and Characters — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Why &quot;string length&quot; means three different things, and how to pick the right one for limits, truncation and storage.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/byte-length/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Count Bytes and Characters — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Why &quot;string length&quot; means three different things, and how to pick the right one for limits, truncation and storage.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/byte-length/#article",
+      "headline": "How to Count Bytes and Characters",
+      "description": "Why \"string length\" means three different things, and how to pick the right one for limits, truncation and storage.",
+      "articleSection": "Text & Encoding",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/byte-length/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/byte-length/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Text & Encoding",
+          "item": "https://code-with-l.github.io/String-to-Hex/text/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Count Bytes and Characters",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/byte-length/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../text/">Text &amp; Encoding</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Count Bytes and Characters</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Text &amp; Encoding</span>
+      <h1>How to Count Bytes and Characters</h1>
+      <p>Why &quot;string length&quot; means three different things, and how to pick the right one for limits, truncation and storage.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">A string can be measured in bytes (storage), code points (Unicode labels) or grapheme clusters (what a reader counts). All three are reasonable answers to &quot;how long is it?&quot; — which is why limits must say which they mean.</p>
+    <div class="formula"><span class="eq">bytes ≥ code points ≥ graphemes, always</span>
+      <span class="note">&quot;é&quot; can be 1 byte (Latin-1) or 2 bytes (UTF-8), 1 code point and 1 grapheme. A flag emoji is 8 bytes, 2 code points and 1 grapheme.</span></div>
+    <h2>Counting bytes in UTF-8</h2>
+    <div class="formula"><span class="eq">bytes = characters in the ASCII range × 1 + (multi-byte characters × their width)</span>
+      <span class="note">A field allowing 255 bytes fits 255 English letters, 127 accented letters (2 bytes each) or 63 emoji (4 bytes each).</span></div>
+    <h2>What each limit should count</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Limit</th><th>Count</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Database column / file size</td><td>bytes</td><td>storage is bytes</td></tr>
+        <tr><td>API &quot;max 100 characters&quot;</td><td>grapheme clusters</td><td>the user counts glyphs</td></tr>
+        <tr><td>SMS segment</td><td>bytes (7-bit GSM alphabet, 160 chars)</td><td>the transport counts octets</td></tr>
+        <tr><td>CSV cell for a fixed record</td><td>bytes</td><td>the parser reads octets</td></tr>
+        <tr><td>Username rules</td><td>grapheme clusters</td><td>otherwise combining accents break validation</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Worked example</h2>
+    <p>&quot;café résumé&quot; is 11 graphemes and 11 code points, but 14 bytes in UTF-8. Write one é as e + a combining acute and it becomes 14 code points, still 11 graphemes, and 17 bytes.</p>
+    <div class="callout"><div><strong>Note</strong> Slicing at byte 255 can cut a four-byte emoji in half, producing an invalid string. Truncate on grapheme clusters, or strip incomplete trailing bytes before saving.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/counters/">Put it into practice → Text counters</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/text-to-hex/">How to Convert Text to Hexadecimal</a></li><li><a href="../../read/text-to-binary/">How to Convert Text to Binary</a></li><li><a href="../../read/text-to-base64/">How to Encode Text as Base64</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/byte-length";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

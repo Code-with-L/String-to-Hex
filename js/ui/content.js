@@ -87,7 +87,7 @@ export function viewHome() {
     { icon: 'grid', label: 'Web Tools', href: '#/web-tools', desc: 'browser-based tools' },
     { icon: 'bolt', label: 'Electricity & Electronics', href: '#/electricity', desc: 'formulas, notes & calculators' },
     { icon: 'sigma', label: 'Mathematics', href: '#/math', desc: 'calculators & formulas' },
-    { icon: 'hash', label: 'Text & Encoding', href: '#/ascii', desc: 'ASCII, radix, Base64' },
+    { icon: 'hash', label: 'Text & Encoding', href: '#/text', desc: 'ASCII, radix, Base64' },
     { icon: 'book', label: 'Reference', href: '#/learn', desc: `${nArticles} notes` },
   ];
 
@@ -1063,6 +1063,21 @@ export function viewMathRef() {
   );
   node.pageTitle = 'Math - HexKit';
   node.pageDescription = 'Math calculators, formulas and reference, grouped into algebra, geometry, calculus, statistics and numbers.';
+  return node;
+}
+
+export function viewTextRef() {
+  const groups = TOPIC_SETS.text;
+  const node = frag(
+    crumbs({ label: 'Text & Encoding' }),
+    el('section', { class: 'page-head' },
+      el('h1', {}, 'Text & Encoding'),
+      el('p', {}, 'Character sets, number bases, byte encodings and checksums, arranged by subtopic.')),
+    topicContents(groups, '#/text'),
+    ...groups.map(topicSection),
+  );
+  node.pageTitle = 'Text & Encoding - HexKit';
+  node.pageDescription = 'Text and encoding reference, grouped into character sets, number bases, encodings and checksums.';
   return node;
 }
 

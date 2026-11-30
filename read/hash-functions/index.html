@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Hash Functions Work — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Fixed-size fingerprints, why you cannot invert one, and what a cryptographic hash adds on top.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/hash-functions/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/hash-functions/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How Hash Functions Work — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Fixed-size fingerprints, why you cannot invert one, and what a cryptographic hash adds on top.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/hash-functions/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Hash Functions Work — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Fixed-size fingerprints, why you cannot invert one, and what a cryptographic hash adds on top.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/hash-functions/#article",
+      "headline": "How Hash Functions Work",
+      "description": "Fixed-size fingerprints, why you cannot invert one, and what a cryptographic hash adds on top.",
+      "articleSection": "Text & Encoding",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/hash-functions/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/hash-functions/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Text & Encoding",
+          "item": "https://code-with-l.github.io/String-to-Hex/text/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Hash Functions Work",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/hash-functions/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../text/">Text &amp; Encoding</a>
+  <span aria-hidden="true">/</span>
+  <span>How Hash Functions Work</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Text &amp; Encoding</span>
+      <h1>How Hash Functions Work</h1>
+      <p>Fixed-size fingerprints, why you cannot invert one, and what a cryptographic hash adds on top.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">A hash function maps arbitrary input to a fixed-length digest. The same input always gives the same digest; a one-bit change in the input changes roughly half the bits of the output.</p>
+    <h2>The properties</h2>
+    <ul class="symbols">
+      <li><b>Deterministic</b><span>same input → same digest, always, across machines</span></li>
+      <li><b>Fixed width</b><span>SHA-256 is 32 bytes whether the input is 1 byte or 1 GB</span></li>
+      <li><b>Avalanche effect</b><span>small input change scrambles the whole digest</span></li>
+      <li><b>Pre-image resistance</b><span>finding an input with a given digest is infeasible</span></li>
+      <li><b>Collision resistance</b><span>finding two inputs with the same digest is infeasible</span></li>
+    </ul>
+    <h2>Sizes and choices</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Algorithm</th><th>Digest</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>SHA-256</td><td>32 bytes</td><td>general integrity, certificates, Git objects</td></tr>
+        <tr><td>SHA-3 / BLAKE3</td><td>32 or 64 bytes</td><td>modern, fast, parallel</td></tr>
+        <tr><td>SHA-1</td><td>20 bytes</td><td>legacy only — collisions are practical</td></tr>
+        <tr><td>MD5</td><td>16 bytes</td><td>checksums against typos, never security</td></tr>
+        <tr><td>xxHash / CRC32</td><td>4–8 bytes</td><td>non-cryptographic speed: files, packets</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Worked example</h2>
+    <div class="formula"><span class="eq">SHA-256(&quot;hello&quot;) = 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</span>
+      <span class="note">Change one letter and every digit after that differs — there is no partial relationship to exploit.</span></div>
+    <div class="callout"><div><strong>Note</strong> A hash cannot be decrypted: there is no key and no reverse direction. Passwords are stored as slow, salted hashes (bcrypt, scrypt, Argon2) — never as plain digests you might be tempted to &quot;look up&quot;.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/hash/">Put it into practice → Hash &amp; checksum</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/text-to-hex/">How to Convert Text to Hexadecimal</a></li><li><a href="../../read/text-to-binary/">How to Convert Text to Binary</a></li><li><a href="../../read/text-to-base64/">How to Encode Text as Base64</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/hash-functions";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

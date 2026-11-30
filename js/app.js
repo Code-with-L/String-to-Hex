@@ -7,7 +7,7 @@ import {
 } from './ui/views.js';
 import {
   viewHome, viewLearn, viewArticle, viewGlossary, viewGlossaryEntry, viewSymbols, viewTables,
-  viewCalc, viewConversion, viewWebTools, viewMathRef, viewElectricityRef,
+  viewCalc, viewConversion, viewWebTools, viewMathRef, viewElectricityRef, viewTextRef,
 } from './ui/content.js';
 import { viewNotepad, viewHtmlEditor, viewEntities, viewScientific } from './ui/tools.js';
 import { FORMATS } from './data/formats.js';
@@ -119,6 +119,9 @@ function render(route) {
       break;
     case 'electricity':
       node = viewElectricityRef();
+      break;
+    case 'text':
+      node = viewTextRef();
       break;
     case 'tool':
       node = route.segments[1] === 'scientific-calc' ? viewScientific() : viewTool(route);

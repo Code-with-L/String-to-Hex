@@ -254,7 +254,7 @@ test('every internal link resolves to a route or record that exists', async () =
     .map((h) => h.slice('#/web-tools/'.length));
 
   const HEADS = new Set([
-    'convert', 'tools', 'calc', 'conversion', 'web-tools', 'math', 'electricity',
+    'convert', 'tools', 'calc', 'conversion', 'web-tools', 'math', 'electricity', 'text',
     'tool', 'units', 'ascii', 'base', 'learn', 'read', 'glossary', 'symbols',
     'tables', 'resistor-colours', 'notepad', 'html-editor', 'entities', 'about',
   ]);
@@ -268,6 +268,7 @@ test('every internal link resolves to a route or record that exists', async () =
     ['learn', CONTENT.viewLearn()],
     ['math', CONTENT.viewMathRef()],
     ['electricity', CONTENT.viewElectricityRef()],
+    ['text', CONTENT.viewTextRef()],
     ['glossary', CONTENT.viewGlossary()],
     ['symbols', CONTENT.viewSymbols()],
     ...SYMBOL_GROUPS.map((g) => [`symbols/${g.id}`, CONTENT.viewSymbols(route(`/symbols/${g.id}`))]),
@@ -335,6 +336,7 @@ test('topic pages split their notes into subtopics with a matching contents tabl
   const pages = [
     ['math', CONTENT.viewMathRef(), TOPIC_SETS.math],
     ['electricity', CONTENT.viewElectricityRef(), TOPIC_SETS.electricity],
+    ['text', CONTENT.viewTextRef(), TOPIC_SETS.text],
     ['reference', CONTENT.viewLearn(), TOPIC_SETS.reference],
   ];
 
@@ -427,6 +429,39 @@ test('the math calculation notes are filed under Mathematics', async () => {
   // and the reference index accounts for them too
   const refListed = TOPIC_SETS.reference.flatMap((g) => g.items.map((i) => i.href));
   for (const slug of MATH_NOTES_ORDER) {
+    assert.ok(refListed.includes(`#/read/${slug}`), `reference index does not list ${slug}`);
+  }
+});
+
+test('the text & encoding notes are filed under Text & Encoding', async () => {
+  const { TOPIC_SETS, ENCODING_NOTES_ORDER, articleTopic, articleSiblings } = await import('../js/data/topics.js');
+  const { ARTICLES } = await import('../js/data/reference.js');
+
+  assert.ok(ENCODING_NOTES_ORDER.length >= 12, 'expected a full set of encoding notes');
+
+  const group = TOPIC_SETS.text.find((g) => g.id === 'txt-calc');
+  assert.ok(group, 'the text topic has a "how to calculate" subtopic');
+  assert.equal(group.items.length, ENCODING_NOTES_ORDER.length, 'the subtopic lists every encoding note');
+
+  for (const slug of ENCODING_NOTES_ORDER) {
+    const note = ARTICLES[slug];
+    assert.ok(note, `note ${slug} exists`);
+    assert.ok(note.blocks.length >= 6, `note ${slug} has enough content`);
+    assert.ok(note.blocks.some((b) => b.k === 'formula'), `note ${slug} shows a formula`);
+    assert.ok(note.blocks.some((b) => b.k === 'callout'), `note ${slug} has a callout`);
+    assert.ok(group.items.some((i) => i.href === `#/read/${slug}`), `${slug} is listed in "How to calculate"`);
+
+    const topic = articleTopic(slug);
+    assert.equal(topic.topic, 'text', `${slug} belongs to the text topic`);
+    assert.equal(topic.href, '#/text', `${slug} breadcrumb points at text`);
+
+    const siblings = articleSiblings(slug, 3);
+    assert.ok(siblings.length > 0, `${slug} has neighbours in its subtopic`);
+    assert.ok(!siblings.includes(slug), `${slug} is not its own neighbour`);
+  }
+
+  const refListed = TOPIC_SETS.reference.flatMap((g) => g.items.map((i) => i.href));
+  for (const slug of ENCODING_NOTES_ORDER) {
     assert.ok(refListed.includes(`#/read/${slug}`), `reference index does not list ${slug}`);
   }
 });

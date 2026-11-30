@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How IP Addresses Map to Binary — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Dotted decimal to 32 bits and back, network/host splitting with a mask, and why CIDR prefixes are just leading ones.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How IP Addresses Map to Binary — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Dotted decimal to 32 bits and back, network/host splitting with a mask, and why CIDR prefixes are just leading ones.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How IP Addresses Map to Binary — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Dotted decimal to 32 bits and back, network/host splitting with a mask, and why CIDR prefixes are just leading ones.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/#article",
+      "headline": "How IP Addresses Map to Binary",
+      "description": "Dotted decimal to 32 bits and back, network/host splitting with a mask, and why CIDR prefixes are just leading ones.",
+      "articleSection": "Text & Encoding",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Text & Encoding",
+          "item": "https://code-with-l.github.io/String-to-Hex/text/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How IP Addresses Map to Binary",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/ip-address-conversion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../text/">Text &amp; Encoding</a>
+  <span aria-hidden="true">/</span>
+  <span>How IP Addresses Map to Binary</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Text &amp; Encoding</span>
+      <h1>How IP Addresses Map to Binary</h1>
+      <p>Dotted decimal to 32 bits and back, network/host splitting with a mask, and why CIDR prefixes are just leading ones.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">An IPv4 address is a 32-bit number written as four decimal octets. Each octet is eight bits — one byte — so the whole address is exactly four bytes.</p>
+    <h2>Address to bits</h2>
+    <div class="formula"><span class="eq">192.168.1.10 = 11000000.10101000.00000001.00001010</span>
+      <span class="note">Each octet converts independently: 192 = 128+64 = 11000000, 10 = 8+2 = 00001010. Leading zeros in binary are required padding, not optional.</span></div>
+    <h2>Dotted decimal to one number</h2>
+    <div class="formula"><span class="eq">value = o₁·2²⁴ + o₂·2¹⁶ + o₃·2⁸ + o₄</span>
+      <span class="note">192.168.1.10 → 192×16777216 + 168×65536 + 1×256 + 10 = 3 232 235 786. Routers and firewalls often match on this integer.</span></div>
+    <h2>The mask and CIDR prefix</h2>
+    <div class="formula"><span class="eq">/24 = 255.255.255.0 = 24 leading one-bits</span>
+      <span class="note">A /24 leaves 32 − 24 = 8 host bits = 254 usable addresses (all-zero and all-one are reserved). The mask works as a bitwise AND to extract the network.</span></div>
+    <ul class="symbols">
+      <li><b>/8</b><span>255.0.0.0 — 16 777 216 addresses</span></li>
+      <li><b>/16</b><span>255.255.0.0 — 65 536 addresses</span></li>
+      <li><b>/24</b><span>255.255.255.0 — 254 usable hosts</span></li>
+      <li><b>/30</b><span>255.255.255.252 — 2 usable hosts: point-to-point links</span></li>
+      <li><b>/31</b><span>2 addresses, both usable — special-cased for links</span></li>
+      <li><b>/32</b><span>a single host route</span></li>
+    </ul>
+    <h2>Worked example</h2>
+    <p>Is 10.20.30.40 inside 10.0.0.0/8?</p>
+    <div class="formula"><span class="eq">10.20.30.40 AND 255.0.0.0 = 10.0.0.0 ✓</span>
+      <span class="note">Only the first octet is kept, and it matches — so yes. Compare with 172.16.0.0/12: the mask 255.240.0.0 keeps 4 bits of the second octet, so 172.20.x.x matches, 172.31.255.254 is inside, and 172.32.0.1 is not.</span></div>
+    <div class="callout"><div><strong>Note</strong> 10.10.0.255 in a /24 is the broadcast address and is not usable — but 10.10.1.255 in a /23 is an ordinary host. Whether the last octet is &quot;special&quot; depends on the mask, never on the digits alone.</div></div>
+    </div>
+    
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/text-to-hex/">How to Convert Text to Hexadecimal</a></li><li><a href="../../read/text-to-binary/">How to Convert Text to Binary</a></li><li><a href="../../read/text-to-base64/">How to Encode Text as Base64</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/ip-address-conversion";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>
