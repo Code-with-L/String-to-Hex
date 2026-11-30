@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Solve a Quadratic Equation — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Three routes to the roots of ax² + bx + c = 0 — factoring, completing the square and the formula — and when each one is the fast path.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Solve a Quadratic Equation — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Three routes to the roots of ax² + bx + c = 0 — factoring, completing the square and the formula — and when each one is the fast path.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Solve a Quadratic Equation — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Three routes to the roots of ax² + bx + c = 0 — factoring, completing the square and the formula — and when each one is the fast path.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/#article",
+      "headline": "How to Solve a Quadratic Equation",
+      "description": "Three routes to the roots of ax² + bx + c = 0 — factoring, completing the square and the formula — and when each one is the fast path.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Solve a Quadratic Equation",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/quadratic-equation/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Solve a Quadratic Equation</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Solve a Quadratic Equation</h1>
+      <p>Three routes to the roots of ax² + bx + c = 0 — factoring, completing the square and the formula — and when each one is the fast path.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">A quadratic equation is any equation that can be written ax² + bx + c = 0 with a ≠ 0. It has exactly two roots (possibly equal, possibly complex), and at least one method always works.</p>
+    <h2>Route 1: factor when the numbers cooperate</h2>
+    <p>If a = 1, look for two numbers that multiply to c and add to b. For x² + 5x + 6 = 0 that is 2 and 3, so (x + 2)(x + 3) = 0 and the roots are −2 and −3. When a ≠ 1, factor the pair a·c instead: for 2x² + 7x + 3 look for numbers multiplying to 6 and adding to 7 — 6 and 1 — giving (2x + 1)(x + 3) = 0.</p>
+    <h2>Route 2: the quadratic formula (always works)</h2>
+    <div class="formula"><span class="eq">x = (−b ± √(b² − 4ac)) ÷ 2a</span>
+      <span class="note">Derived by completing the square on ax² + bx + c, so it is valid for every quadratic, rational or not.</span></div>
+    <h2>Route 3: the discriminant tells you what to expect</h2>
+    <div class="formula"><span class="eq">D = b² − 4ac</span>
+      <span class="note">D &gt; 0: two distinct real roots. D = 0: one repeated root. D &lt; 0: no real roots — the pair of complex roots comes out of the same formula.</span></div>
+    <ul class="symbols">
+      <li><b>D is a perfect square</b><span>the equation factors over the rationals</span></li>
+      <li><b>D = 0</b><span>the vertex touches the x-axis</span></li>
+      <li><b>D &lt; 0</b><span>roots are conjugate complex numbers, −b/2a ± i√(−D)/2a</span></li>
+    </ul>
+    <h2>Worked example</h2>
+    <p>Solve 3x² − 5x − 2 = 0. Here a = 3, b = −5, c = −2.</p>
+    <div class="formula"><span class="eq">D = (−5)² − 4·3·(−2) = 25 + 24 = 49</span>
+      <span class="note">√49 = 7, so D is a perfect square: the roots are rational and the quadratic factors.</span></div>
+    <div class="formula"><span class="eq">x = (5 ± 7) ÷ 6 → x = 2 or x = −1/3</span>
+      <span class="note">Check by substitution: 3(2)² − 5(2) − 2 = 12 − 10 − 2 = 0. ✓</span></div>
+    <div class="callout"><div><strong>Note</strong> The single most common slip is forgetting the factor 2 in the denominator. Also keep the sign of b: with b negative the numerator is +|b| ± √D, not −|b| ± √D.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/quadratic/">Put it into practice → Quadratic equation solver</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/percent-change/">How to Calculate Percentage Change and Error</a></li><li><a href="../../read/pythagorean-theorem/">How to Use the Pythagorean Theorem</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/quadratic-equation";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

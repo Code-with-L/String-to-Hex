@@ -5,7 +5,7 @@
  *  · versioned cache, old caches pruned on activate
  */
 
-const VERSION = 'hexkit-v5';
+const VERSION = 'hexkit-v6';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 

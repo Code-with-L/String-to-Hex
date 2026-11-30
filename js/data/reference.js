@@ -10,6 +10,7 @@
  */
 
 import { NOTES } from './notes.js';
+import { MATH_NOTES } from './math-notes.js';
 
 /* ── glossary ──────────────────────────────────────────────────────────── */
 
@@ -279,9 +280,10 @@ export const GLOSSARY_GROUPS = ['Electrical', 'Circuits', 'Units', 'Mathematics'
  *   | 'table' | 'symbols' | 'links' | 'fig'
  */
 export const ARTICLES = {
-  // The "how do I calculate this?" notes live in their own module so the file
-  // stays readable; they are ordinary articles everywhere else.
+  // The "how do I calculate this?" notes live in their own modules so this
+  // file stays readable; they are ordinary articles everywhere else.
   ...NOTES,
+  ...MATH_NOTES,
   'electrical-voltage': {
     title: 'Electrical Voltage',
     kicker: 'Fundamentals',

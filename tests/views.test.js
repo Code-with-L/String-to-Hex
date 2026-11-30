@@ -396,3 +396,37 @@ test('the calculation notes are filed under Electricity & Electronics', async ()
     assert.ok(!siblings.includes(slug), `${slug} is not its own neighbour`);
   }
 });
+
+test('the math calculation notes are filed under Mathematics', async () => {
+  const { TOPIC_SETS, MATH_NOTES_ORDER, articleTopic, articleSiblings } = await import('../js/data/topics.js');
+  const { ARTICLES } = await import('../js/data/reference.js');
+
+  assert.ok(MATH_NOTES_ORDER.length >= 15, 'expected a full set of math notes');
+
+  const group = TOPIC_SETS.math.find((g) => g.id === 'math-howto');
+  assert.ok(group, 'the math topic has a "how to calculate" subtopic');
+  assert.equal(group.items.length, MATH_NOTES_ORDER.length, 'the subtopic lists every math note');
+
+  for (const slug of MATH_NOTES_ORDER) {
+    const note = ARTICLES[slug];
+    assert.ok(note, `note ${slug} exists`);
+    assert.ok(note.blocks.length >= 6, `note ${slug} has enough content`);
+    assert.ok(note.blocks.some((b) => b.k === 'formula'), `note ${slug} shows a formula`);
+    assert.ok(note.blocks.some((b) => b.k === 'callout'), `note ${slug} has a callout`);
+    assert.ok(group.items.some((i) => i.href === `#/read/${slug}`), `${slug} is listed in "How to calculate"`);
+
+    const topic = articleTopic(slug);
+    assert.equal(topic.topic, 'math', `${slug} belongs to the math topic`);
+    assert.equal(topic.href, '#/math', `${slug} breadcrumb points at math`);
+
+    const siblings = articleSiblings(slug, 3);
+    assert.ok(siblings.length > 0, `${slug} has neighbours in its subtopic`);
+    assert.ok(!siblings.includes(slug), `${slug} is not its own neighbour`);
+  }
+
+  // and the reference index accounts for them too
+  const refListed = TOPIC_SETS.reference.flatMap((g) => g.items.map((i) => i.href));
+  for (const slug of MATH_NOTES_ORDER) {
+    assert.ok(refListed.includes(`#/read/${slug}`), `reference index does not list ${slug}`);
+  }
+});

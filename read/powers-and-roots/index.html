@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Calculate Powers and Roots — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Exponent laws, square roots without a table, and scientific notation for the numbers that get unwieldy.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Calculate Powers and Roots — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Exponent laws, square roots without a table, and scientific notation for the numbers that get unwieldy.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Powers and Roots — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Exponent laws, square roots without a table, and scientific notation for the numbers that get unwieldy.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/#article",
+      "headline": "How to Calculate Powers and Roots",
+      "description": "Exponent laws, square roots without a table, and scientific notation for the numbers that get unwieldy.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Calculate Powers and Roots",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/powers-and-roots/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Calculate Powers and Roots</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Calculate Powers and Roots</h1>
+      <p>Exponent laws, square roots without a table, and scientific notation for the numbers that get unwieldy.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">A power is repeated multiplication; a root is the inverse question. The exponent laws are the same forwards and backwards, which is why one table covers both.</p>
+    <h2>Exponent laws</h2>
+    <ul class="symbols">
+      <li><b>aᵐ × aⁿ</b><span>a^(m+n)</span></li>
+      <li><b>aᵐ ÷ aⁿ</b><span>a^(m−n)</span></li>
+      <li><b>(aᵐ)ⁿ</b><span>a^(m·n)</span></li>
+      <li><b>a⁰ (a ≠ 0)</b><span>1</span></li>
+      <li><b>a⁻ⁿ</b><span>1 ÷ aⁿ</span></li>
+      <li><b>a^(1/n)</b><span>nth root of a</span></li>
+    </ul>
+    <h2>Square roots by hand</h2>
+    <div class="formula"><span class="eq">√a ≈ (guess + a ÷ guess) ÷ 2</span>
+      <span class="note">One Newton iteration from a decent guess converges fast: √20 from guess 4.5 gives (4.5 + 4.444) ÷ 2 = 4.472, which is the answer to three decimals.</span></div>
+    <div class="formula"><span class="eq">√(x·y) = √x·√y   but   √(x + y) ≠ √x + √y</span>
+      <span class="note">The root distributes over products and quotients only — never over a sum.</span></div>
+    <h2>Scientific notation</h2>
+    <div class="formula"><span class="eq">a × 10ⁿ with 1 ≤ |a| &lt; 10</span>
+      <span class="note">0.00042 = 4.2 × 10⁻⁴ and 78 300 = 7.83 × 10⁴. Multiply: add exponents; divide: subtract them.</span></div>
+    <h2>Worked example</h2>
+    <p>Compute (3 × 10⁴)² ÷ (6 × 10⁻³) and express as a power of 10.</p>
+    <div class="formula"><span class="eq">9 × 10⁸ ÷ (6 × 10⁻³) = 1.5 × 10¹¹</span>
+      <span class="note">Coefficients divide (9 ÷ 6 = 1.5) and exponents subtract (8 − (−3) = 11).</span></div>
+    <div class="callout"><div><strong>Note</strong> (−8)^(1/3) = −2 but (−8)^0.5 is not real — check the parity of the root before assuming a real answer. And −aⁿ means −(aⁿ), not (−a)ⁿ.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/root/">Put it into practice → Square &amp; nth roots</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/quadratic-equation/">How to Solve a Quadratic Equation</a></li><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/percent-change/">How to Calculate Percentage Change and Error</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/powers-and-roots";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

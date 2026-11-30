@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Calculate Speed, Distance and Time — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="The three rearrangements, average vs instantaneous speed, and unit conversions that keep journeys honest.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Calculate Speed, Distance and Time — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="The three rearrangements, average vs instantaneous speed, and unit conversions that keep journeys honest.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Speed, Distance and Time — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="The three rearrangements, average vs instantaneous speed, and unit conversions that keep journeys honest.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/#article",
+      "headline": "How to Calculate Speed, Distance and Time",
+      "description": "The three rearrangements, average vs instantaneous speed, and unit conversions that keep journeys honest.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Calculate Speed, Distance and Time",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/speed-distance-time/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Calculate Speed, Distance and Time</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Calculate Speed, Distance and Time</h1>
+      <p>The three rearrangements, average vs instantaneous speed, and unit conversions that keep journeys honest.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">Speed is the rate at which distance is covered. Constant speed lets one equation do everything; changing speed needs the average over the trip.</p>
+    <h2>The three rearrangements</h2>
+    <div class="formula"><span class="eq">speed = distance ÷ time
+distance = speed × time
+time = distance ÷ speed</span>
+      <span class="note">Same relationship, three shapes — whichever quantity is unknown sits alone on the left.</span></div>
+    <h2>Average speed is not the mean of the speeds</h2>
+    <div class="formula"><span class="eq">average speed = total distance ÷ total time</span>
+      <span class="note">100 km out at 50 km/h and 100 km back at 100 km/h gives 200 ÷ (2 + 1) = 66.7 km/h, not the 75 km/h that averaging the two speeds would give.</span></div>
+    <h2>Unit conversions</h2>
+    <ul class="symbols">
+      <li><b>km/h → m/s</b><span>divide by 3.6</span></li>
+      <li><b>m/s → km/h</b><span>multiply by 3.6</span></li>
+      <li><b>mph → km/h</b><span>multiply by 1.609</span></li>
+      <li><b>ft/s → m/s</b><span>multiply by 0.3048</span></li>
+    </ul>
+    <h2>Worked example</h2>
+    <p>A 90 km journey takes 1 hour 45 minutes. What is the average speed, and how far does the car travel in 25 seconds at that speed?</p>
+    <div class="formula"><span class="eq">90 ÷ 1.75 = 51.4 km/h  =  14.3 m/s</span>
+      <span class="note">Then 14.3 × 25 = 357 m in 25 seconds.</span></div>
+    <div class="callout"><div><strong>Note</strong> For km/h, convert 1 h 45 min to 1.75 h first. Leaving it as &quot;1.45&quot; is the classic error and quietly gives 64 km/h instead of 51.4.</div></div>
+    </div>
+    
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/quadratic-equation/">How to Solve a Quadratic Equation</a></li><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/percent-change/">How to Calculate Percentage Change and Error</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/speed-distance-time";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

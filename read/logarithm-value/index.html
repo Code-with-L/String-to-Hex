@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Evaluate Logarithms — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="Reading a log as an exponent, the change-of-base move that makes any log computable, and the common approximations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/logarithm-value/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/logarithm-value/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Evaluate Logarithms — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="Reading a log as an exponent, the change-of-base move that makes any log computable, and the common approximations.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/logarithm-value/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Evaluate Logarithms — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="Reading a log as an exponent, the change-of-base move that makes any log computable, and the common approximations.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/logarithm-value/#article",
+      "headline": "How to Evaluate Logarithms",
+      "description": "Reading a log as an exponent, the change-of-base move that makes any log computable, and the common approximations.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/logarithm-value/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/logarithm-value/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Evaluate Logarithms",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/logarithm-value/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Evaluate Logarithms</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Evaluate Logarithms</h1>
+      <p>Reading a log as an exponent, the change-of-base move that makes any log computable, and the common approximations.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">log_b(x) answers the question &quot;b to what power gives x?&quot;. Logarithms and exponentials are inverse operations, so every log rule is an exponent rule in disguise.</p>
+    <div class="formula"><span class="eq">if y = bˣ then x = log_b(y)   ·   log_b(bˣ) = x   ·   b^(log_b x) = x</span>
+      <span class="note">Common bases: log₁₀ (common log), ln = logₑ (natural log), log₂ (bits and information).</span></div>
+    <h2>The three rules</h2>
+    <div class="formula"><span class="eq">log(xy) = log x + log y
+log(x ÷ y) = log x − log y
+log(xⁿ) = n·log x</span>
+      <span class="note">The last one is the workhorse: it turns powers into multiplication and roots into division.</span></div>
+    <h2>Change of base (the essential trick)</h2>
+    <div class="formula"><span class="eq">log_b(x) = log_a(x) ÷ log_a(b) = ln x ÷ ln b</span>
+      <span class="note">Calculators only have log₁₀ and ln. log₂(1000) = ln 1000 ÷ ln 2 = 6.9078 ÷ 0.6931 = 9.966.</span></div>
+    <h2>Values worth knowing</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Expression</th><th>Value</th><th>Reasoning</th></tr></thead>
+      <tbody>
+        <tr><td>log₁₀(1000)</td><td>3</td><td>10³ = 1000</td></tr>
+        <tr><td>log₁₀(50)</td><td>1.699</td><td>log 5 + log 10 = 0.699 + 1</td></tr>
+        <tr><td>ln(1)</td><td>0</td><td>e⁰ = 1</td></tr>
+        <tr><td>ln(e⁴)</td><td>4</td><td>inverse functions cancel</td></tr>
+        <tr><td>log₂(1024)</td><td>10</td><td>2¹⁰ = 1024</td></tr>
+        <tr><td>log₁₀(2)</td><td>0.30103</td><td>the one to memorise</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Worked example</h2>
+    <p>Solve 2ˣ = 1000 for x.</p>
+    <div class="formula"><span class="eq">x = log₂(1000) = ln 1000 ÷ ln 2 = 9.966</span>
+      <span class="note">Check: 2⁹·⁹⁶⁶ ≈ 1000. Equivalently x·log 2 = log 1000 → x = 3 ÷ 0.30103 = 9.966.</span></div>
+    <div class="callout"><div><strong>Note</strong> A power ratio in decibels is 10·log₁₀(ratio), and a voltage ratio is 20·log₁₀(ratio). Doubling a voltage is 20 log 2 ≈ 6 dB; doubling power is 10 log 2 ≈ 3 dB.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/log/">Put it into practice → Logarithm &amp; antilogarithm</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/quadratic-equation/">How to Solve a Quadratic Equation</a></li><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/percent-change/">How to Calculate Percentage Change and Error</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/logarithm-value";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

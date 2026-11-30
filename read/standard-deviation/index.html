@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Calculate Standard Deviation — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="The five-step calculation by hand, population vs sample, and reading the result against the mean.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/standard-deviation/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/standard-deviation/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Calculate Standard Deviation — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="The five-step calculation by hand, population vs sample, and reading the result against the mean.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/standard-deviation/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Standard Deviation — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="The five-step calculation by hand, population vs sample, and reading the result against the mean.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/standard-deviation/#article",
+      "headline": "How to Calculate Standard Deviation",
+      "description": "The five-step calculation by hand, population vs sample, and reading the result against the mean.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/standard-deviation/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/standard-deviation/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Calculate Standard Deviation",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/standard-deviation/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Calculate Standard Deviation</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Calculate Standard Deviation</h1>
+      <p>The five-step calculation by hand, population vs sample, and reading the result against the mean.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">Standard deviation measures how far the typical value sits from the mean. It is the square root of the variance, so it has the same units as the data itself.</p>
+    <h2>The calculation, step by step</h2>
+    <div class="formula"><span class="eq">1. mean → 2. subtract the mean → 3. square → 4. average → 5. square root</span>
+      <span class="note">Averaging the squared deviations (step 4) is what the ÷ (n − 1) in the formula does for a sample.</span></div>
+    <div class="formula"><span class="eq">s = √( Σ(xᵢ − x̄)² ÷ (n − 1) )   [sample]
+σ = √( Σ(xᵢ − μ)² ÷ N )          [population]</span>
+      <span class="note">Use n − 1 (Bessel correction) when the data is a sample of a larger group; use N when the data is the whole group.</span></div>
+    <h2>A shortcut for hand calculation</h2>
+    <div class="formula"><span class="eq">Σ(xᵢ − x̄)² = Σxᵢ² − (Σxᵢ)² ÷ n</span>
+      <span class="note">No need to keep subtracting the mean: sum the squares, subtract the squared sum over n, and you have the same numerator.</span></div>
+    <h2>Worked example</h2>
+    <p>Find the sample standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.</p>
+    <div class="formula"><span class="eq">mean = 41 ÷ 8 = 5.125</span>
+      <span class="note">Deviations: −3.125, −1.125, −1.125, −1.125, −0.125, −0.125, 1.875, 3.875.</span></div>
+    <div class="formula"><span class="eq">Σ(dev²) = 32.875 → 32.875 ÷ 7 = 4.696 → s = 2.167</span>
+      <span class="note">Dividing by 8 instead would give σ = 2.025 — the population figure. On a sample of this size the difference is 7%.</span></div>
+    <div class="callout"><div><strong>Note</strong> About 68% of values fall within one standard deviation of the mean and 95% within two, for roughly bell-shaped data. If the deviation is as large as the mean itself, the data is not bell-shaped at all.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/stddev/">Put it into practice → Mean, variance &amp; standard deviation</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/quadratic-equation/">How to Solve a Quadratic Equation</a></li><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/percent-change/">How to Calculate Percentage Change and Error</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/standard-deviation";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

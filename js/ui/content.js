@@ -95,8 +95,8 @@ export function viewHome() {
   // Reference - listing all of it here would bury the rest of the page.
   const startNotes = [
     'resistor-value', 'led-resistor', 'transistor-biasing', 'diode-calculation',
-    'voltage-divider', 'capacitor-time-constant', 'ohms-law', 'kirchhoff-laws',
-    'three-phase-power', 'energy-cost', 'exponent-rules', 'probability-distributions',
+    'voltage-divider', 'capacitor-time-constant', 'quadratic-equation', 'percentage',
+    'pythagorean-theorem', 'mean-median-mode', 'three-phase-power', 'energy-cost',
   ].map((slug) => [slug, ARTICLES[slug]]).filter(([, a]) => a);
 
   return frag(

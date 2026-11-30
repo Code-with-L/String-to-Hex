@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Calculate Percentage Change and Error — formula, definition &amp; symbols | HexKit</title>
+<meta name="description" content="The change formula, why it is symmetric for swaps, and how percent error differs from percent change.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://code-with-l.github.io/String-to-Hex/read/percent-change/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://code-with-l.github.io/String-to-Hex/read/percent-change/">
+<link rel="stylesheet" href="../../css/app.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HexKit">
+<meta property="og:title" content="How to Calculate Percentage Change and Error — formula, definition &amp; symbols | HexKit">
+<meta property="og:description" content="The change formula, why it is symmetric for swaps, and how percent error differs from percent change.">
+<meta property="og:url" content="https://code-with-l.github.io/String-to-Hex/read/percent-change/">
+<meta property="og:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Percentage Change and Error — formula, definition &amp; symbols | HexKit">
+<meta name="twitter:description" content="The change formula, why it is symmetric for swaps, and how percent error differs from percent change.">
+<meta name="twitter:image" content="https://code-with-l.github.io/String-to-Hex/icons/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#organization",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "logo": "https://code-with-l.github.io/String-to-Hex/icons/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://code-with-l.github.io/String-to-Hex/#website",
+      "name": "HexKit",
+      "url": "https://code-with-l.github.io/String-to-Hex",
+      "description": "Convert text to hex, binary, decimal, octal and Base64. 76 calculators, 24 unit families and a reference library. Offline-first and free.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/percent-change/#article",
+      "headline": "How to Calculate Percentage Change and Error",
+      "description": "The change formula, why it is symmetric for swaps, and how percent error differs from percent change.",
+      "articleSection": "Mathematics",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "publisher": {
+        "@id": "https://code-with-l.github.io/String-to-Hex/#organization"
+      },
+      "mainEntityOfPage": "https://code-with-l.github.io/String-to-Hex/read/percent-change/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://code-with-l.github.io/String-to-Hex/read/percent-change/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://code-with-l.github.io/String-to-Hex/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mathematics",
+          "item": "https://code-with-l.github.io/String-to-Hex/math/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Calculate Percentage Change and Error",
+          "item": "https://code-with-l.github.io/String-to-Hex/read/percent-change/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../#">
+      <span class="brand-mark" aria-hidden="true">0x</span>
+      <span class="brand-name">HexKit<small>converters &amp; calculators</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary" hidden">
+      <a href="../../#/">Home</a>
+      <a href="../../#/calc">Calculators</a>
+      <a href="../../#/conversion">Conversion</a>
+      <a href="../../#/web-tools">Web Tools</a>
+      <a href="../../#/math">Math</a>
+      <a href="../../#/electricity">Electricity</a>
+      <button class="btn btn-sm btn-ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button class="btn btn-sm btn-ghost" id="installBtn" type="button" hidden>Install</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="view" aria-live="polite">
+    <article class="prerendered">
+    <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="../../math/">Mathematics</a>
+  <span aria-hidden="true">/</span>
+  <span>How to Calculate Percentage Change and Error</span>
+</nav>
+    <header class="page-head">
+      <span class="hero-eyebrow">Mathematics</span>
+      <h1>How to Calculate Percentage Change and Error</h1>
+      <p>The change formula, why it is symmetric for swaps, and how percent error differs from percent change.</p>
+    </header>
+    <div class="panel prose">
+    <p class="definition">Percentage change expresses a difference relative to the starting value, so results from different scales can be compared directly.</p>
+    <h2>Percentage change</h2>
+    <div class="formula"><span class="eq">% change = (new − old) ÷ |old| × 100%</span>
+      <span class="note">Positive means an increase, negative means a decrease. The absolute value on old keeps the sign tied to direction rather than to the sign of the starting value.</span></div>
+    <ul class="symbols">
+      <li><b>old = 50, new = 65</b><span>(65 − 50) ÷ 50 = +30% increase</span></li>
+      <li><b>old = 65, new = 50</b><span>(50 − 65) ÷ 65 = −23.1% decrease</span></li>
+      <li><b>old = 0.02, new = 0.03</b><span>(0.03 − 0.02) ÷ 0.02 = +50%</span></li>
+    </ul>
+    <h2>Percentage difference</h2>
+    <div class="formula"><span class="eq">% difference = |a − b| ÷ ((|a| + |b|) ÷ 2) × 100%</span>
+      <span class="note">Used when neither value is the reference — the average of the two plays the role of the base, which makes the result symmetric: swapping a and b changes nothing.</span></div>
+    <h2>Percent error</h2>
+    <div class="formula"><span class="eq">% error = |measured − true| ÷ |true| × 100%</span>
+      <span class="note">The true value is always the base. A reading of 9.6 against a known 10.0 gives 4% error.</span></div>
+    <h2>Worked example</h2>
+    <p>A forecast said 18 mm of rain; 12 mm fell. The error is |12 − 18| ÷ 18 = 33.3%. Asked the other way round — how far off was the measurement relative to what happened — the base would be 12 and the answer 50%. The question decides the denominator.</p>
+    <div class="callout"><div><strong>Note</strong> Dividing by a small starting value makes a tiny absolute change look enormous. Always quote the absolute difference next to the percentage: &quot;up 0.2 percentage points, from 0.4% to 0.6%&quot;.</div></div>
+    </div>
+    <p style="margin-top:22px"><a href="../../tool/percent-error/">Put it into practice → Percent error</a></p>
+    <section class="section"><div class="section-head"><h2>Keep reading</h2></div><ul class="link-list topic-list"><li><a href="../../read/quadratic-equation/">How to Solve a Quadratic Equation</a></li><li><a href="../../read/percentage/">How to Calculate Percentages</a></li><li><a href="../../read/pythagorean-theorem/">How to Use the Pythagorean Theorem</a></li></ul></section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>HexKit — every calculation runs in your browser. Nothing is uploaded, nothing is stored on a server. MIT licensed.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="filePicker" hidden>
+<script>
+/* Contents jump for topic pages. A bare "#el-terms" would be parsed by the
+   hash router as a route, so scroll manually and leave the route alone. Where
+   smooth scrolling is unavailable (reduced motion, some embedded browsers)
+   fall back to an instant jump instead of doing nothing. */
+window.jumpTo = function (id) {
+  var t = document.getElementById(id);
+  if (!t) return false;
+  var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - 72);
+  var from = window.scrollY;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+  /* two-argument scrollTo() inherits scroll-behavior: smooth, which some
+     browsers ignore, so verify and force the instant form if nothing moved */
+  setTimeout(function () {
+    if (Math.abs(window.scrollY - from) < 2) window.scrollTo({ top: top, behavior: 'instant' });
+  }, 180);
+  return false;
+};
+</script>
+<script>location.hash = "#/read/percent-change";</script>
+<script type="module" src="../../js/app.js"></script>
+</body>
+</html>

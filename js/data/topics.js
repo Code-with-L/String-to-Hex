@@ -16,6 +16,7 @@ import { ARTICLES } from './reference.js';
 import { TOOLS, TOOL_BY_ID } from './tools.js';
 import { FAMILIES } from './units.js';
 import { SYMBOL_GROUPS } from './symbols.js';
+import { MATH_NOTES } from './math-notes.js';
 
 /** The calculation notes, in the order they are taught on the topic page. */
 export const CALCULATION_NOTES = [
@@ -40,6 +41,29 @@ export const CALCULATION_NOTES = [
   'three-phase-power',
   'power-factor-correction',
   'energy-cost',
+];
+
+/** The math calculation notes, in the order they are taught on the topic page. */
+export const MATH_NOTES_ORDER = [
+  'quadratic-equation',
+  'percentage',
+  'percent-change',
+  'pythagorean-theorem',
+  'slope-of-line',
+  'distance-between-points',
+  'circle-area-circumference',
+  'area-and-volume',
+  'speed-distance-time',
+  'ratio-proportion',
+  'compound-interest',
+  'mean-median-mode',
+  'standard-deviation',
+  'combinations-permutations',
+  'expected-value',
+  'logarithm-value',
+  'powers-and-roots',
+  'gcf-lcm',
+  'rounding-significant-figures',
 ];
 
 /** Resolve one cross-reference into a link item, or null if it does not exist. */
@@ -165,6 +189,10 @@ export const MATH_TOPICS = [
   topic('math-calc', 'Math calculators', toolsIn('math', 'number'),
     'Solvers and converters, one list.'),
 
+  topic('math-howto', 'How to calculate', MATH_NOTES_ORDER.map((slug) =>
+    ({ title: ARTICLES[slug]?.title ?? slug, href: `#/read/${slug}` })),
+    'Worked calculations: equations, percentages, geometry, growth and statistics.'),
+
   topic('math-algebra', 'Algebra & functions', [
     ...pick(['read', 'algebra'], ['read', 'exponent-rules'], ['read', 'logarithms']),
     ...pick(['tool', 'quadratic'], ['tool', 'scientific'], ['tool', 'log'], ['tool', 'antilog'],
@@ -267,6 +295,10 @@ export const REFERENCE_TOPICS = [
   topic('ref-calc', 'How to calculate', pick(
     ...CALCULATION_NOTES.map((slug) => ['read', slug]),
   ), 'Worked calculations for the values you have to design with.'),
+
+  topic('ref-mathcalc', 'Mathematics — how to calculate', pick(
+    ...MATH_NOTES_ORDER.map((slug) => ['read', slug]),
+  ), 'Worked calculations: equations, percentages, geometry, growth and statistics.'),
 
   topic('ref-math', 'Math & numbers', pick(
     ['read', 'algebra'],
