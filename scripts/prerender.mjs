@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { TOOLS, TOOL_BY_ID, GROUPS } from '../js/data/tools.js';
 import { FAMILIES, FAMILY_IDS } from '../js/data/units.js';
 import { FORMATS, ENCODINGS } from '../js/data/formats.js';
-import { ARTICLES, GLOSSARY, GLOSSARY_GROUPS, TABLES, COMPONENTS } from '../js/data/reference.js';
+import { ARTICLES, GLOSSARY, GLOSSARY_GROUPS, GLOSSARY_TOPICS, TABLES, COMPONENTS } from '../js/data/reference.js';
 import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings } from '../js/data/topics.js';
 import { SYMBOLS, SYMBOL_GROUPS } from '../js/data/symbols.js';
 import { symbolMarkup } from '../js/ui/icons.js';
@@ -489,17 +489,14 @@ PAGES.push({
       <h1>Glossary</h1>
       <p>${Object.keys(GLOSSARY).length} terms, grouped by area.</p>
     </header>
-${GLOSSARY_GROUPS.map((group) => {
-    const entries = Object.entries(GLOSSARY).filter(([, g]) => g.group === group);
-    if (!entries.length) return '';
-    return `    <section class="section">
-      <h2 class="panel-title">${esc(group)}</h2>
+${topicContentsHtml(GLOSSARY_TOPICS, `${up}#/glossary`)}
+${GLOSSARY_TOPICS.map((t) => `    <section class="section" id="${esc(t.id)}">
+      <h2 class="panel-title">${esc(t.title)}</h2>
       <dl>
-${entries.map(([k, g]) => `        <dt><a href="${up}glossary/${k}/">${esc(g.term)}</a></dt>
-        <dd>${esc(g.def)}</dd>`).join('\n')}
+${t.items.map((k) => `        <dt><a href="${up}glossary/${k}/">${esc(GLOSSARY[k].term)}</a></dt>
+        <dd>${esc(GLOSSARY[k].def)}</dd>`).join('\n')}
       </dl>
-    </section>`;
-  }).join('\n')}`,
+    </section>`).join('\n')}`,
 });
 
 /* one page per glossary entry */

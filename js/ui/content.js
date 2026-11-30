@@ -2,7 +2,7 @@
 
 import { el, frag, mount } from './dom.js';
 import { icon, SYMBOLS, SYMBOL_GROUPS } from './icons.js';
-import { GLOSSARY, GLOSSARY_GROUPS, ARTICLES, TABLES, COMPONENTS } from '../data/reference.js';
+import { GLOSSARY, GLOSSARY_TOPICS, ARTICLES, TABLES, COMPONENTS } from '../data/reference.js';
 import { TOOLS, TOOL_BY_ID, toolsInGroup } from '../data/tools.js';
 import { FAMILIES, FAMILY_IDS } from '../data/units.js';
 import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings } from '../data/topics.js';
@@ -276,18 +276,19 @@ export function viewGlossary() {
       el('h1', {}, 'Glossary'),
       el('p', {}, `${Object.keys(GLOSSARY).length} terms, grouped by area. Each links to the calculator that works with it.`),
     ),
-    ...GLOSSARY_GROUPS.map((group) => {
-      const entries = Object.entries(GLOSSARY).filter(([, g]) => g.group === group);
-      if (!entries.length) return null;
-      return el('section', { class: 'section' },
-        el('div', { class: 'section-head' }, el('h2', {}, group)),
+    topicContents(GLOSSARY_TOPICS, '#/glossary'),
+    ...GLOSSARY_TOPICS.map((topic) =>
+      el('section', { class: 'section', id: topic.id },
+        el('div', { class: 'section-head' }, el('h2', {}, topic.title)),
         el('div', { class: 'grid grid-2' },
-          ...entries.map(([key, g]) => el('a', { class: 'tool-card', href: `#/glossary/${key}` },
-            el('h3', {}, g.symbol && g.symbol !== '-' ? `${g.term}  ${g.symbol}` : g.term),
-            el('p', {}, g.short),
-            g.tool ? el('span', { class: 'card-tag' }, 'solver →') : null))),
-      );
-    }),
+          ...topic.items.map((key) => {
+            const g = GLOSSARY[key];
+            return el('a', { class: 'tool-card', href: `#/glossary/${key}` },
+              el('h3', {}, g.symbol && g.symbol !== '-' ? `${g.term}  ${g.symbol}` : g.term),
+              el('p', {}, g.short),
+              g.tool ? el('span', { class: 'card-tag' }, 'solver →') : null);
+          })),
+      )),
   );
   node.pageTitle = 'Glossary - HexKit Reference';
   node.pageDescription = `Definitions for ${Object.keys(GLOSSARY).length} electrical, circuit, unit and computing terms.`;

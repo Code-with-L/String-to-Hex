@@ -274,6 +274,19 @@ export const GLOSSARY = {
 
 export const GLOSSARY_GROUPS = ['Electrical', 'Circuits', 'Units', 'Mathematics', 'Computing'];
 
+const glossarySlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/**
+ * Glossary grouped by area for the Contents table on /glossary/.
+ * `items` holds glossary keys, not links; `id` is the section anchor.
+ */
+export const GLOSSARY_TOPICS = GLOSSARY_GROUPS.map((group) => ({
+  id: `gl-${glossarySlug(group)}`,
+  title: group,
+  group,
+  items: Object.entries(GLOSSARY).filter(([, g]) => g.group === group).map(([key]) => key),
+})).filter((g) => g.items.length);
+
 /* ── formula encyclopedia ──────────────────────────────────────────────── */
 
 /**
