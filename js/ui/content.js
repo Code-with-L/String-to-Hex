@@ -548,9 +548,33 @@ export function viewTables() {
     ),
   );
 
-  node.pageTitle = 'Reference tables — HexKit';
-  node.pageDescription = 'Multiplication, addition, logarithm, roman-numeral, temperature, resistor colour code, named CSS colours, the 216-colour web-safe palette, the Windows ALT codes, the standard-normal z-table and the AWG copper wire chart.';
-  return node;
+  // Contents table + anchors, built from what we rendered (no hand-kept list).
+  const sections = [...node.querySelectorAll('section.section')];
+  const groups = sections.map((sec, i) => {
+    const title = sec.querySelector('.section-head h2')?.textContent ?? `Table ${i + 1}`;
+    const id = `tb-${tableSlug(title)}-${i + 1}`;
+    sec.id = id;
+    const count = sec.querySelectorAll('tbody tr').length
+      + sec.querySelectorAll('.chip').length
+      + sec.querySelectorAll('.web-safe-cell, .alt-cell').length;
+    return { id, title, count };
+  });
+  const contents = el('section', { class: 'section' },
+    el('div', { class: 'section-head' }, el('h2', {}, 'Contents')),
+    el('div', { class: 'table-scroll' }, el('table', { class: 'toc-table' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Subtopic'), el('th', {}, 'Entries'))),
+      el('tbody', {}, ...groups.map((g) => el('tr', {},
+        el('td', {}, el('a', { href: '#/tables', onclick: jumpToSection(g.id) }, g.title)),
+        el('td', { class: 'mono' }, g.count ? String(g.count) : '')))))),
+  );
+
+  // Rebuild the fragment (fragments flatten on append): head, Contents, sections.
+  const kids = [...(node.childNodes ?? node.children ?? [])];
+  const head = kids.find((k) => (k.className ?? '').split(/\s+/).includes('page-head'));
+  const out = frag(head, contents, ...kids.filter((k) => k !== head));
+  out.pageTitle = 'Reference tables — HexKit';
+  out.pageDescription = 'Multiplication, addition, logarithm, roman-numeral, temperature, resistor colour code, named CSS colours, the 216-colour web-safe palette, the Windows ALT codes, the standard-normal z-table and the AWG copper wire chart.';
+  return out;
 }
 
 /** Shared table shell used by every table section in the view. */
@@ -638,6 +662,8 @@ export function jumpToSection(id) {
     }, 180);
   };
 }
+
+const tableSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
 
 /** The Contents table that sits above a grouped topic page. */
 function topicContents(groups, routeHref) {
