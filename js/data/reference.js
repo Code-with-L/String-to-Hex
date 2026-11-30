@@ -12,6 +12,7 @@
 import { NOTES } from './notes.js';
 import { MATH_NOTES } from './math-notes.js';
 import { ENCODING_NOTES } from './encoding-notes.js';
+import { CONVERSION_NOTES } from './conversion-notes.js';
 
 /* ── glossary ──────────────────────────────────────────────────────────── */
 
@@ -286,6 +287,7 @@ export const ARTICLES = {
   ...NOTES,
   ...MATH_NOTES,
   ...ENCODING_NOTES,
+  ...CONVERSION_NOTES,
   'electrical-voltage': {
     title: 'Electrical Voltage',
     kicker: 'Fundamentals',
