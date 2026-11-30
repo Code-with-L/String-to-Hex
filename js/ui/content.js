@@ -47,7 +47,7 @@ export function renderBlocks(blocks) {
   });
 }
 
-export const symbolGrid = (groups) => frag(...groups.map((grp) => el('section', { class: 'section' },
+export const symbolGrid = (groups) => frag(...groups.map((grp) => el('section', { class: 'section', id: `sym-${grp.id}` },
   el('div', { class: 'section-head' },
     el('h2', {}, grp.title),
     el('span', { style: 'color:var(--ink-faint);font-size:14px' }, grp.blurb)),
@@ -358,6 +358,13 @@ export function viewSymbols(route) {
     return node;
   }
 
+  // Contents table: one row per symbol group, plus credits and components.
+  const symbolContents = [
+    ...SYMBOL_GROUPS.map((g) => ({ id: `sym-${g.id}`, title: g.title, items: g.keys })),
+    { id: 'sym-credits', title: 'Symbol credits & licenses', items: [true] },
+    { id: 'sym-components', title: 'Components', items: COMPONENTS },
+  ];
+
   const node = frag(
     crumbs(el('a', { href: '#/learn' }, 'Reference'), el('span', {}, 'Circuit symbols')),
     el('section', { class: 'page-head' },
@@ -365,12 +372,13 @@ export function viewSymbols(route) {
       el('h1', {}, 'Circuit symbols'),
       el('p', {}, `${Object.keys(SYMBOLS).length} circuit symbols sourced as SVG files from Wikimedia Commons (IEC/ANSI conventions). No symbols are hand-drawn in this app.`),
     ),
+    topicContents(symbolContents, '#/symbols'),
     symbolGrid(SYMBOL_GROUPS),
-    el('section', { class: 'section symbol-attrib' },
+    el('section', { class: 'section symbol-attrib', id: 'sym-credits' },
       el('div', { class: 'section-head' }, el('h2', {}, 'Symbol credits & licenses')),
       el('p', {}, 'Symbol artwork is downloaded from Wikimedia Commons. Each symbol retains its original author and license; see ', el('a', { href: 'SYMBOLS.md' }, 'SYMBOLS.md'), ' for the full per-file attribution list.'),
     ),
-    el('section', { class: 'section' },
+    el('section', { class: 'section', id: 'sym-components' },
       el('div', { class: 'section-head' }, el('h2', {}, 'Components')),
       el('div', { class: 'table-scroll' }, el('table', {},
         el('thead', {}, el('tr', {},

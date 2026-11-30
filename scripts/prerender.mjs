@@ -598,13 +598,17 @@ PAGES.push({
       <h1>Circuit symbols</h1>
       <p>${Object.keys(SYMBOLS).length} circuit symbols sourced as SVG files from Wikimedia Commons (IEC/ANSI conventions). No symbols are hand-drawn in this app.</p>
     </header>
-${SYMBOL_GROUPS.map((grp) => `    <section class="section">
+${topicContentsHtml([
+    ...SYMBOL_GROUPS.map((grp) => ({ id: `sym-${grp.id}`, title: grp.title, items: grp.keys })),
+    { id: 'sym-credits', title: 'Symbol credits & licenses', items: Object.keys(SYMBOLS) },
+  ], `${up}#/symbols`)}
+${SYMBOL_GROUPS.map((grp) => `    <section class="section" id="sym-${esc(grp.id)}">
       <div class="section-head"><h2>${esc(grp.title)}</h2><span style="color:var(--ink-faint);font-size:14px">${esc(grp.blurb)}</span></div>
       <div class="symbol-grid">
 ${grp.keys.map((k) => { const s = SYMBOLS[k]; if(!s) return ''; return `        <div class="symbol-card">${symbolMarkup(k, up)}<b>${esc(s.label)}</b><small>${esc(s.note||'')}</small></div>`; }).join('\n')}
       </div>
     </section>`).join('\n')}
-    <section class="section symbol-attrib">
+    <section class="section symbol-attrib" id="sym-credits">
       <div class="section-head"><h2>Symbol credits &amp; licenses</h2></div>
       <p>Symbol artwork is downloaded from <a href="https://commons.wikimedia.org/wiki/Category:SVG_electrical_symbols">Wikimedia Commons (SVG electrical symbols)</a>. Each file keeps its original author and license.</p>
       <div class="table-scroll"><table>
