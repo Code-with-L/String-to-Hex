@@ -35,7 +35,7 @@ import { TOOLS, TOOL_BY_ID, GROUPS } from '../js/data/tools.js';
 import { FAMILIES, FAMILY_IDS } from '../js/data/units.js';
 import { FORMATS, ENCODINGS } from '../js/data/formats.js';
 import { ARTICLES, GLOSSARY, GLOSSARY_GROUPS, GLOSSARY_TOPICS, TABLES, COMPONENTS } from '../js/data/reference.js';
-import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings } from '../js/data/topics.js';
+import { TOPIC_SETS, CONVERSION_PAGE_TOPICS, articleTopic, articleSiblings, familyConversionNotes } from '../js/data/topics.js';
 import { SYMBOLS, SYMBOL_GROUPS } from '../js/data/symbols.js';
 import { symbolMarkup } from '../js/ui/icons.js';
 import { ASCII_128 } from '../js/data/ascii.js';
@@ -580,7 +580,12 @@ for (const f of FAMILY_IDS) {
 ${keys.map((k) => `          <tr><td>${esc(F.units[k].name)}</td><td class="mono">${esc(F.units[k].symbol)}</td><td class="mono">${F.units[k].f === 1 ? '—' : `× ${F.units[k].f}`}</td></tr>`).join('\n')}
         </tbody>
       </table>
-    </div>`,
+    </div>
+${(() => {
+  const notes = familyConversionNotes(f);
+  if (!notes.length) return '';
+  return `    <section class="section"><div class="section-head"><h2>${esc(F.title)} conversion notes</h2></div><ul class="link-list topic-list">${notes.map((n) => `<li><a href="${up}read/${esc(n.href.replace('#/read/', ''))}/">${esc(n.title)}</a></li>`).join('')}</ul></section>`;
+})()}`,
   });
 }
 

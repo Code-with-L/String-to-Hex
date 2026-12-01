@@ -7,6 +7,7 @@ import { TOOLS, TOOL_BY_ID, GROUPS, groupOf } from '../data/tools.js';
 import { FORMATS, ENCODINGS, DELIMS, encodingSupported, CHECKSUMS, toBytes, fromBytes, convertFormat, bytesToBigInt, twosComplement } from '../data/formats.js';
 import { ASCII_128, ASCII_TABLE, analyse, expandBase } from '../data/ascii.js';
 import { convertValue } from '../core/convert.js';
+import { familyConversionNotes } from '../data/topics.js';
 
 /* ── shared bits ────────────────────────────────────────────────────────── */
 
@@ -546,6 +547,14 @@ export function viewUnits(route) {
           el('th', {}, 'Conversion'), el('th', {}, 'Symbols'), el('th', {}, 'Multiply input by'))),
         el('tbody', {}, ...rows))),
     ),
+    // RapidTables-style: worked conversion notes for this family, on the same page.
+    (() => {
+      const notes = familyConversionNotes(fam);
+      if (!notes.length) return null;
+      return el('section', { class: 'section', style: 'margin-top:18px' },
+        el('div', { class: 'section-head' }, el('h2', {}, `${F.title} conversion notes`)),
+        el('ul', { class: 'link-list topic-list' }, ...notes.map((n) => el('li', {}, el('a', { href: n.href }, n.title)))));
+    })(),
   );
 }
 

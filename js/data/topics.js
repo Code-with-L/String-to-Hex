@@ -336,6 +336,20 @@ export const CONVERSION_TOPICS = (() => {
 
 /* ── conversion hub ────────────────────────────────────────────────────── */
 
+/** Conversion-notes group id per unit family, for RapidTables-style family pages. */
+const CONV_FAMILY = {
+  length: 'conv-length', mass: 'conv-weight', temperature: 'conv-temperature',
+  energy: 'conv-energy', power: 'conv-power', voltage: 'conv-voltage',
+  current: 'conv-current', frequency: 'conv-frequency', angle: 'conv-angle',
+};
+
+/** Worked conversion notes for one unit family (empty when the family has no notes). */
+export function familyConversionNotes(fam) {
+  const id = CONV_FAMILY[fam];
+  if (!id) return [];
+  return CONVERSION_TOPICS.find((g) => g.id === id)?.items ?? [];
+}
+
 /** Unit families that have their own converter page, in menu order. */
 export const CONVERSION_CATEGORIES = [
   { id: 'length', title: 'Length conversion' }, { id: 'mass', title: 'Weight conversion' }, { id: 'temperature', title: 'Temperature conversion' },
